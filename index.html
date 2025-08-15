@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>God and His Existence</title>
+ <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: 'Georgia', serif;
+ background: linear-gradient(135deg, #fff 0%, #f9f6f0 50%, #fff8e7 100%);
+ background-attachment: fixed;
+ color: #333;
+ min-height: 100vh;
+ position: relative;
+ overflow-x: hidden;
+ }
+
+ body::before {
+ content: '';
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ background:
+ radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+ radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+ radial-gradient(circle at 40% 80%, rgba(212, 175, 55, 0.02) 0%, transparent 50%);
+ pointer-events: none;
+ z-index: -1;
+ }
+
+ .container {
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 0 20px;
+ }
+
+ header {
+ background: linear-gradient(135deg, #d4af37 0%, #f4e7aa 50%, #d4af37 100%);
+ background-size: 300% 300%;
+ animation: gradientShift 8s ease-in-out infinite;
+ color: white;
+ padding: 3rem 0;
+ text-align: center;
+ box-shadow:
+ 0 8px 32px rgba(212, 175, 55, 0.4),
+ 0 4px 16px rgba(212, 175, 55, 0.2);
+ position: relative;
+ overflow: hidden;
+ }
+
+ header::before {
+ content: '';
+ position: absolute;
+ top: -50%;
+ left: -50%;
+ width: 200%;
+ height: 200%;
+ background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+ animation: rotate 20s linear infinite;
+ }
+
+ @keyframes gradientShift {
+ 0%, 100% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+ }
+
+ @keyframes rotate {
+ 0% { transform: rotate(0deg); }
+ 100% { transform: rotate(360deg); }
+ }
+
+ h1 {
+ font-size: 3.2rem;
+ font-weight: bold;
+ text-shadow:
+ 2px 2px 4px rgba(0,0,0,0.3),
+ 0 0 20px rgba(255,255,255,0.3);
+ margin-bottom: 0.5rem;
+ position: relative;
+ z-index: 1;
+ letter-spacing: 2px;
+ }
+
+ .subtitle {
+ font-size: 1.2rem;
+ opacity: 0.95;
+ font-style: italic;
+ position: relative;
+ z-index: 1;
+ text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+ }
+
+ .hero-image {
+ margin: 4rem 0;
+ text-align: center;
+ border-radius: 20px;
+ overflow: hidden;
+ box-shadow:
+ 0 20px 40px rgba(0,0,0,0.15),
+ 0 8px 25px rgba(212, 175, 55, 0.2);
+ }
+
+ .hero-image img {
+ width: 100%;
+ max-width: 600px;
+ height: auto;
+ border-radius: 20px;
+ transition: transform 0.3s ease;
+ }
+
+ .hero-image img:hover {
+ transform: scale(1.02);
+ }
+
+ .tabs-container {
+ margin: 4rem 0;
+ background: rgba(255, 255, 255, 0.9);
+ backdrop-filter: blur(10px);
+ border-radius: 20px;
+ box-shadow:
+ 0 20px 40px rgba(0,0,0,0.1),
+ 0 8px 25px rgba(212, 175, 55, 0.15);
+ overflow: hidden;
+ border: 1px solid rgba(212, 175, 55, 0.2);
+ }
+
+ .tab-buttons {
+ display: flex;
+ background: linear-gradient(135deg, #f8f6f0 0%, #fff8e7 100%);
+ border-bottom: 3px solid rgba(212, 175, 55, 0.3);
+ position: relative;
+ }
+
+ .tab-buttons::before {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ width: 50%;
+ height: 3px;
+ background: linear-gradient(90deg, #d4af37, #f4e7aa);
+ transition: transform 0.3s ease;
+ transform: translateX(0%);
+ }
+
+ .tab-buttons:has(.tab-button:nth-child(2).active)::before {
+ transform: translateX(100%);
+ }
+
+ .tab-button {
+ flex: 1;
+ padding: 2rem 2.5rem;
+ background: none;
+ border: none;
+ font-size: 1.1rem;
+ font-weight: 600;
+ color: #666;
+ cursor: pointer;
+ transition: all 0.4s ease;
+ position: relative;
+ z-index: 2;
+ }
+
+ .tab-button:hover {
+ background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(244, 231, 170, 0.1));
+ color: #d4af37;
+ transform: translateY(-2px);
+ }
+
+ .tab-button.active {
+ background: rgba(255, 255, 255, 0.8);
+ color: #d4af37;
+ transform: translateY(-3px);
+ }
+
+ .tab-content {
+ padding: 3rem;
+ min-height: 500px;
+ }
+
+ .tab-panel {
+ display: none;
+ animation: fadeIn 0.5s ease-in;
+ }
+
+ .tab-panel.active {
+ display: block;
+ }
+
+ @keyframes fadeIn {
+ from { opacity: 0; transform: translateY(10px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ h2 {
+ color: #d4af37;
+ font-size: 2rem;
+ margin-bottom: 1.5rem;
+ text-align: center;
+ }
+
+ .content-section {
+ margin-bottom: 3rem;
+ padding: 2.5rem;
+ background: linear-gradient(135deg, rgba(255,254,248,0.8) 0%, rgba(249,246,240,0.8) 100%);
+ backdrop-filter: blur(5px);
+ border-radius: 15px;
+ border-left: 5px solid #d4af37;
+ box-shadow:
+ 0 8px 25px rgba(0,0,0,0.05),
+ 0 3px 10px rgba(212, 175, 55, 0.1);
+ transition: all 0.3s ease;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .content-section::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ right: 0;
+ width: 100px;
+ height: 100px;
+ background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+ border-radius: 50%;
+ transform: translate(30%, -30%);
+ }
+
+ .content-section:hover {
+ transform: translateY(-5px);
+ box-shadow:
+ 0 15px 40px rgba(0,0,0,0.1),
+ 0 5px 15px rgba(212, 175, 55, 0.2);
+ }
+
+ .content-section h3 {
+ color: #b8941f;
+ font-size: 1.4rem;
+ margin-bottom: 1rem;
+ }
+
+ .content-section p {
+ line-height: 1.7;
+ margin-bottom: 1rem;
+ font-size: 1.05rem;
+ }
+
+ .highlight {
+ background: linear-gradient(120deg, #d4af37 0%, #f4e7aa 50%, #d4af37 100%);
+ color: white;
+ padding: 2.5rem;
+ border-radius: 15px;
+ margin: 3rem 0;
+ text-align: center;
+ font-style: italic;
+ font-size: 1.2rem;
+ box-shadow:
+ 0 12px 30px rgba(212, 175, 55, 0.3),
+ 0 4px 15px rgba(212, 175, 55, 0.2);
+ position: relative;
+ overflow: hidden;
+ }
+
+ .highlight::before {
+ content: '"';
+ font-size: 4rem;
+ position: absolute;
+ top: -10px;
+ left: 20px;
+ opacity: 0.3;
+ font-family: serif;
+ }
+
+ .highlight::after {
+ content: '"';
+ font-size: 4rem;
+ position: absolute;
+ bottom: -30px;
+ right: 20px;
+ opacity: 0.3;
+ font-family: serif;
+ }
+
+ .reflection-box {
+ background: white;
+ padding: 2rem;
+ border-radius: 8px;
+ border: 2px solid #d4af37;
+ margin: 2rem 0;
+ }
+
+ .reflection-box h4 {
+ color: #d4af37;
+ margin-bottom: 1rem;
+ }
+
+ footer {
+ background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+ color: white;
+ text-align: center;
+ padding: 3rem 0;
+ margin-top: 5rem;
+ position: relative;
+ overflow: hidden;
+ }
+
+ footer::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+ animation: shimmer 3s infinite;
+ }
+
+ @keyframes shimmer {
+ 0% { left: -100%; }
+ 100% { left: 100%; }
+ }
+
+ @media (max-width: 768px) {
+ h1 {
+ font-size: 2.2rem;
+ }
+
+ .tab-button {
+ padding: 1rem;
+ font-size: 0.95rem;
+ }
+
+ .tab-content {
+ padding: 2rem 1.5rem;
+ }
+ }
+ </style>
+</head>
+<body>
+ <header>
+ <div class="container">
+ <h1>God and His Existence</h1>
+ <p class="subtitle">Exploring the Divine Presence in Our World</p>
+ </div>
+ </header>
+
+ <div class="container">
+
+ <div class="tabs-container">
+ <div class="tab-buttons">
+ <button class="tab-button active" onclick="switchTab(0)">
+ Why does God not make His existence obvious?
+ </button>
+ <button class="tab-button" onclick="switchTab(1)">
+ God does make His existence obvious. Why do we miss it?
+ </button>
+ </div>
+
+ <div class="tab-content">
+ <div class="tab-panel active" id="tab-0">
+ <h2>The Hidden God: Divine Restraint</h2>
+
+ <div class="content-section">
+ <h3>The Gift of Free Will</h3>
+ <p>Perhaps God's apparent hiddenness is actually an expression of divine love. If God's existence were undeniably obvious, would our faith be genuine? Would our choices be truly free, or would we be compelled by overwhelming evidence?</p>
+ <p>Many believe that faith is meant to be a free-willing trust rather than forced acceptance and that would be easier without God's existence being overwhelmingly obvious.</p>
+ </div>
+
+ <div class="highlight">
+ "And without faith it is impossible to please God, because anyone who comes to him must believe that he exists and that he rewards those who earnestly seek him." -Hebrews 11:6
+ </div>
+
+ <div class="content-section">
+ <h3>Growing through Search</h3>
+ <p>Human experience is rooted in the desire to seek, question, and grow spiritually. Faith is not merely belief, but trust in God's character—a trust that is often strengthened through uncertainty. God invites humanity to live with wonder, curiosity, and dependence on Him rather than possessing complete knowledge of all things. If His existence were made unmistakably obvious, the journey of discovery, personal growth, and the deepening of trust would be lost.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>The Limits of Human Perception</h3>
+ <p>Perhaps the question isn't why God hides, but whether our human faculties are equipped to perceive divine reality directly. Just as we cannot see ultraviolet light without instruments, we might need spiritual development to perceive God's presence.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>Philosophical or Theological Reasons</h3>
+ <p>Some philosophical and theological perspectives suggest that God's hiddenness is part of a larger divine plan or mystery. From this view, God is not meant to be fully revealed to humanity in the present time, and there may be profound purposes behind this that go beyond human understanding. It is believed that God may have His own reasons for remaining less than obvious, reasons that could serve spiritual growth, preserve free will, or fulfill aspects of a plan we cannot yet comprehend.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>Relationship Analogy</h3>
+ <p>God's hiddenness can be compared to a relationship in which one person desires a genuine, mutual connection. If that person were constantly standing over you, shouting, "I'm here! Believe in me!" the relationship could feel forced or coercive rather than authentic. In the same way, God's choice to remain less overt allows people to approach Him freely, fostering a relationship built on willingness and sincerity rather than pressure or compulsion.</p>
+ </div>
+
+
+ </div>
+
+ <div class="tab-panel" id="tab-1">
+ <h2>The Obvious God: Opening Our Eyes</h2>
+
+ <div class="content-section">
+ <h3>The Wonder of Existence</h3>
+ <p>Perhaps God does make His existence known, not through undeniable proof, but through subtle and varied forms of evidence. The beauty and complexity of nature can point to a Creator, while the voice of conscience within us whispers of a moral law beyond ourselves. Personal experiences and moments of deep insight may also serve as gentle reminders of His presence, offering glimpses that invite reflection, faith, and wonder.</p>
+ </div>
+
+ <div class="highlight">
+ "Yet he has not left himself without testimony: He has shown kindness by giving you rain from heaven and crops in their seasons; he provides you with plenty of food and fills your hearts with joy." - Acts 14:17
+ </div>
+
+ <div class="content-section">
+ <h3>Resistance</h3>
+ <p>Some people resist God because they feel He has failed them, and when He calls, they choose to ignore Him. This resistance often comes from a desire to be fully independent, to chart their own path and shape their own future. Yet, no matter how much we try to take control, God always has a plan—one that is greater, wiser, and ultimately for our good.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>Distractions of Life</h3>
+ <p>The distractions of life—school, work, and endless entertainment—can keep us so busy that we rarely pause to reflect on God's creation. Many also expect a specific kind of proof, often longing for dramatic miracles or supernatural signs. Yet God often reveals Himself in quieter ways, through the beauty of nature, the truth of Scripture, the prompting of conscience, and personal experiences that speak to the heart.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>Spiritual blindness</h3>
+ <p>Spiritual blindness can keep us from recognizing God's presence, even though He is near. Sin, pride, or deep hurt can cloud our vision and dull our awareness of Him. At the same time, over-familiarity with God's creation can cause us to take it for granted; what surrounds us every day may no longer strike us as the powerful evidence of His existence that it truly is.</p>
+ </div>
+
+ <div class="content-section">
+ <h3>Cultural Influence</h3>
+ <p>Cultural influence plays a powerful role in shaping what people see as "normal" or "reasonable." In societies where skepticism, materialism, or secular thinking dominate, faith in God can be portrayed as outdated, irrational, or even naïve. From an early age, people may be taught—directly or indirectly—that science and faith are incompatible, that only what can be measured and tested is real, or that religion belongs to the past. Over time, this cultural atmosphere can subtly pressure individuals to dismiss spiritual truths, not necessarily because they've weighed the evidence and rejected it, but because the society around them has convinced them it's not worth considering in the first place.</p>
+ </div>
+
+
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <footer>
+ <div class="container">
+ <p>© 2025 • A contemplation on divine presence and human perception</p>
+ </div>
+ </footer>
+
+ <script>
+ function switchTab(index) {
+ // Remove active class from all buttons and panels
+ const buttons = document.querySelectorAll('.tab-button');
+ const panels = document.querySelectorAll('.tab-panel');
+
+ buttons.forEach(btn => btn.classList.remove('active'));
+ panels.forEach(panel => panel.classList.remove('active'));
+
+ // Add active class to selected button and panel
+ buttons[index].classList.add('active');
+ panels[index].classList.add('active');
+ }
+ </script>
+</body>
+</html>
